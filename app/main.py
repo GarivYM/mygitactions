@@ -12,7 +12,7 @@ def evaluate_round(player_one: str, player_two: str) -> str:
     move_two = player_two.strip().lower()
 
     if move_one not in BEATS or move_two not in BEATS:
-        raise ValueError(f"Invalid move. Allowed moves: {', '.join(BEATS.keys())}")
+        return f"Invalid move. Allowed moves: {', '.join(BEATS.keys())}"
 
     if move_one == move_two:
         return "draw"
