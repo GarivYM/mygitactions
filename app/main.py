@@ -25,8 +25,11 @@ def evaluate_round(player_one: str, player_two: str) -> str:
 
 def display_result(player_one: str, player_two: str) -> None:
     console = Console()
-    winner = evaluate_round(player_one, player_two)
-    console.print(f"{player_one} vs {player_two} -> {winner}")
+    try:
+        winner = evaluate_round(player_one, player_two)
+        console.print(f"{player_one} vs {player_two} -> the winner is {winner}")
+    except ValueError as err:
+        console.print(f"[bold red]Error:[/] {err}")
 
 
 if __name__ == "__main__":
