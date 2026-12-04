@@ -12,7 +12,7 @@ def evaluate_round(player_one: str, player_two: str) -> str:
     move_two = player_two.strip().lower()
 
     if move_one not in BEATS or move_two not in BEATS:
-        return f"Invalid move. Allowed moves: {', '.join(BEATS.keys())}"
+        raise ValueError(f"Invalid move. Allowed moves: {', '.join(BEATS.keys())}")
 
     if move_one == move_two:
         return "draw"
@@ -25,8 +25,11 @@ def evaluate_round(player_one: str, player_two: str) -> str:
 
 def display_result(player_one: str, player_two: str) -> None:
     console = Console()
-    winner = evaluate_round(player_one, player_two)
-    console.print(f"{player_one} vs {player_two} -> {winner}")
+    try:
+        winner = evaluate_round(player_one, player_two)
+        console.print(f"{player_one} vs {player_two} -> the winner is {winner}")
+    except ValueError as err:
+        console.print(f"[bold red]Error:[/] {err}")
 
 
 if __name__ == "__main__":
